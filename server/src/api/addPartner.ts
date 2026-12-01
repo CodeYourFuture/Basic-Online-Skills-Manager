@@ -83,7 +83,7 @@ const addPartner = async (req: Request, res: Response): Promise<void> => {
   const { organisation_name, type, email_domain, city } = parseResult.data;
 
   const normalisedDomain = email_domain.toLowerCase();
-  const normalisedOrganisationName = organisation_name.trim().toLowerCase();
+  const normalisedOrganisationName = organisation_name.trim();
 
   const client = await pool.connect();
 

@@ -78,13 +78,13 @@ describe("POST /addPartner", () => {
     expect(mockClient.release).toHaveBeenCalledTimes(1);
   });
 
-  it("lowercases the email_domain before insert", async () => {
+  it("lowercases email_domain and trims organisation_name while preserving capitalisation", async () => {
     await withMockedQueries(
       mockClient,
       Path({ id: "org-2", organisation_name: "Deloitte", city: "London" }),
       async () =>
         request(app).post("/addPartner").set("Cookie", auth).send({
-          organisation_name: "Deloitte",
+          organisation_name: "  Deloitte  ",
           type: "commercial",
           email_domain: "Deloitte.COM",
           city: "London",
@@ -96,7 +96,7 @@ describe("POST /addPartner", () => {
       String(c[0]).includes("INSERT INTO organisations"),
     );
     expect(insertCall?.[1]).toContain("deloitte.com");
-    expect(insertCall?.[1]).toContain("deloitte");
+    expect(insertCall?.[1]).toContain("Deloitte");
   });
 
   it("returns 400 when a required field is missing", async () => {

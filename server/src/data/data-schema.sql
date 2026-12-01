@@ -2,7 +2,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 CREATE TABLE organisations(
       id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-      organisation_name  TEXT NOT NULL UNIQUE,
+      organisation_name  TEXT NOT NULL,
       city               TEXT NOT NULL,
       type               TEXT NOT NULL,
       email_domain       TEXT NOT NULL UNIQUE,
@@ -60,3 +60,6 @@ CREATE TABLE login_tokens (
   used_at     TIMESTAMPTZ,
   created_at  TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE UNIQUE INDEX organisations_name_unique_ci
+ON organisations (LOWER(TRIM(organisation_name)));
